@@ -978,14 +978,24 @@ services:
 
   footbag-web:
     image: footbag-web:latest
+    env_file: [.runtime-secrets/footbag.env]
     pull_policy: never
     restart: unless-stopped
     networks: [web]
+    environment:
+      TELEMETRY_DB_PATH: "/data/telemetry.db"
+      GEOIP_DB_PATH: "/data/dbip-city-lite.mmdb"
+      FOOTBAG_SUPERVISOR_URL: "http://footbag-hub:7770"
     volumes:
       - type: bind
         source: /mnt/terrabud/docker-data/newport/footbag/releases
         target: /usr/share/nginx/html/releases
         read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /mnt/terrabud/docker-data/newport/footbag/data
+        target: /data
         bind:
           create_host_path: false
     labels:
@@ -1000,10 +1010,13 @@ services:
 
   footbag-hub:
     image: footbag-hub:latest
+    env_file: [.runtime-secrets/footbag.env]
     pull_policy: never
     restart: unless-stopped
+    networks: [web]
     environment:
       FOOTBAG_PORT: "7777"
+      FOOTBAG_TELEMETRY_URL: "http://footbag-web/api/telemetry"
     ports:
       - "192.168.2.30:7777:7777/udp"
     labels:
