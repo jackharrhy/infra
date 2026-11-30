@@ -5,6 +5,26 @@ for ownership. A container refresh is not permission to upgrade the host, restar
 Docker/Rex, change networking or reboot. Execute approved ordinary substeps without
 repeated approval rounds; ask for genuinely expanded or destructive scope.
 
+## Newport Tailnet bindings at boot
+
+Docker can start before `tailscale0` has Newport's address. Jack Auth API/UI
+and Lore can then stay down or run without the published port. After merging
+the recovery unit, install and enable it on Newport:
+
+```sh
+sudo install -m 0644 hosts/newport/boot/newport-tailnet-bindings.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now newport-tailnet-bindings.service
+```
+
+The job runs as the existing Compose operator. It waits up to two minutes for
+the address, leaves running containers with their bindings intact, and recreates
+only affected services without pulling images or touching their dependencies.
+Missing containers and unrelated stopped services are left alone. Check the
+unit journal, public issuer discovery, Rotund's sign-in redirect and Lore on the
+next planned boot. To roll back the automation, disable the unit, remove its
+installed file and reload systemd; do not stop the recovered applications.
+
 ## Capacity and workload discovery
 
 Start read-only: establish the host, affected mount and namespace, free bytes and
