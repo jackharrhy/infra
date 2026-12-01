@@ -1,0 +1,14 @@
+[Unit]
+Description=Recover Newport application port bindings after Tailnet startup
+Requires=docker.service tailscaled.service
+After=docker.service tailscaled.service
+
+[Service]
+Type=oneshot
+User=jack
+WorkingDirectory=/home/jack/infra
+ExecStart=/bin/bash hosts/newport/boot/recover-tailnet-bindings.sh
+TimeoutStartSec=5min
+
+[Install]
+WantedBy=multi-user.target
