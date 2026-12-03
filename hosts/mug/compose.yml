@@ -5,6 +5,18 @@ services:
     networks: [web]
     command:
       - "--log.level=INFO"
+      - "--accesslog=true"
+      - "--accesslog.format=json"
+      - "--accesslog.fields.defaultmode=drop"
+      - "--accesslog.fields.headers.defaultmode=drop"
+      - "--accesslog.fields.names.StartUTC=keep"
+      - "--accesslog.fields.names.RequestHost=keep"
+      - "--accesslog.fields.names.RouterName=keep"
+      - "--accesslog.fields.names.DownstreamStatus=keep"
+      - "--accesslog.fields.names.Duration=keep"
+      - "--metrics.prometheus=true"
+      - "--metrics.prometheus.entrypoint=traefik"
+      - "--metrics.prometheus.addrouterslabels=true"
       - "--api.insecure=true"
       - "--providers.docker=true"
       - "--providers.docker.exposedbydefault=false"
@@ -43,6 +55,9 @@ services:
       - "80:80"
       - "443:443"
       - "127.0.0.1:8080:8080"
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
     env_file:
       - ./.runtime-secrets/traefik.env
     volumes:
