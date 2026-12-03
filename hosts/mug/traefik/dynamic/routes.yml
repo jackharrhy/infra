@@ -37,12 +37,6 @@ http:
       service: newport-origin
       tls:
         certResolver: mugresolver
-    almanac:
-      rule: Host(`almanac.jackharrhy.dev`)
-      entryPoints: [websecure]
-      service: newport-origin
-      tls:
-        certResolver: mugresolver
     artbin:
       rule: Host(`artbin.jackharrhy.dev`)
       entryPoints: [websecure]
@@ -147,12 +141,6 @@ http:
       service: newport-origin
       tls:
         certResolver: mugresolver
-    qbrain:
-      rule: Host(`qbrain.jackharrhy.dev`)
-      entryPoints: [websecure]
-      service: newport-origin
-      tls:
-        certResolver: mugresolver
     ref:
       rule: Host(`ref.jackharrhy.dev`)
       entryPoints: [websecure]
@@ -181,12 +169,6 @@ http:
       middlewares: [ref-login-rate, ref-login-body, ref-strip-cloudflare-ip]
       service: newport-origin
       tls: {}
-    rolie-polie-olie:
-      rule: Host(`rolie-polie-olie.fogo.sh`)
-      entryPoints: [websecure]
-      service: newport-origin
-      tls:
-        certResolver: mughttp
     jellyfin:
       rule: Host(`jellyfin.rotund.org`)
       entryPoints: [websecure]
