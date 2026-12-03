@@ -217,48 +217,6 @@ services:
       - "traefik.http.routers.plow.entrypoints=websecure"
       - "traefik.http.routers.plow.tls.certresolver=mugresolver"
 
-  # Radio uses the fork's single-node SQLite object store on this host.
-  radio-celld:
-    image: ghcr.io/jackharrhy/radio:latest
-    restart: unless-stopped
-    logging:
-      driver: json-file
-      options: {max-size: "10m", max-file: "3"}
-    networks: [web]
-    env_file:
-      - ./.runtime-secrets/radio-minio.env
-      - ./.runtime-secrets/radio-central-auth.env
-    environment:
-      - CELLD_BUCKET=sqlite:///app/.celld/object-store/objects.sqlite3
-      - CELLD_DURABILITY=bucket
-      - CELLD_WATCH=/app/.celld/state
-      - CELLD_TRUST_FORWARDED_HEADERS=1
-      - RADIO_CELLD_DEPLOY_CONFIG=wrangler.celld-cutover.jsonc
-    volumes:
-      - ./volumes/radio_celld_tea:/app/.celld
-    pids_limit: 256
-    mem_limit: 1g
-    memswap_limit: 1g
-    cpus: 1
-    stop_grace_period: 90s
-    labels:
-      - "traefik.docker.network=mug_web"
-      - "traefik.enable=true"
-      - "traefik.http.services.radio.loadbalancer.server.port=44100"
-      - "traefik.http.routers.radio.rule=Host(`radio.jackharrhy.dev`)"
-      - "traefik.http.routers.radio.entrypoints=websecure"
-      - "traefik.http.routers.radio.tls.certresolver=mugresolver"
-      - "traefik.http.routers.radio-login.rule=Host(`radio.jackharrhy.dev`) && Path(`/join`) && Method(`POST`)"
-      - "traefik.http.routers.radio-login.entrypoints=websecure"
-      - "traefik.http.routers.radio-login.priority=100"
-      - "traefik.http.routers.radio-login.service=radio"
-      - "traefik.http.routers.radio-login.tls.certresolver=mugresolver"
-      - "traefik.http.routers.radio-login.middlewares=radio-login-rate"
-      - "traefik.http.middlewares.radio-login-rate.ratelimit.average=6"
-      - "traefik.http.middlewares.radio-login-rate.ratelimit.period=1m"
-      - "traefik.http.middlewares.radio-login-rate.ratelimit.burst=10"
-      - "com.centurylinklabs.watchtower.enable=true"
-
   andrewsite_remix:
     image: ghcr.io/jackharrhy/andrew-gosse-site:latest
     restart: unless-stopped

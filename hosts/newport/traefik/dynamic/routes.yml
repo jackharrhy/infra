@@ -15,16 +15,6 @@ http:
         domains:
           - main: pi.jackharrhy.dev
             sans: ['*.pi.jackharrhy.dev']
-    alderpoint-preview:
-      rule: Host(`alderpoint.pi.jackharrhy.dev`)
-      entryPoints: [pitailnet]
-      service: alderpoint-preview
-      tls: {}
-    alderpoint-preview-api:
-      rule: Host(`alderpoint-api.pi.jackharrhy.dev`)
-      entryPoints: [pitailnet]
-      service: alderpoint-preview-api
-      tls: {}
     wonder-site:
       rule: Host(`wonder.pi.jackharrhy.dev`)
       entryPoints: [pitailnet]
@@ -44,11 +34,6 @@ http:
       rule: Host(`go-demo.pi.jackharrhy.dev`)
       entryPoints: [pitailnet]
       service: private-hosting-auth
-      tls: {}
-    private-hosting-slides:
-      rule: Host(`slides.pi.jackharrhy.dev`) && (Path(`/`) || Path(`/allo.woff2`) || Path(`/demo-night.jpg`) || Path(`/position`) || Path(`/auth/login`) || Path(`/auth/callback`) || Path(`/auth/logout`))
-      entryPoints: [pitailnet]
-      service: private-hosting-slides
       tls: {}
     browse-mcp:
       rule: Host(`browse.pi.jackharrhy.dev`) && Path(`/mcp`)
@@ -71,11 +56,6 @@ http:
         passHostHeader: true
         servers:
           - url: http://127.0.0.1:22141
-    private-hosting-slides:
-      loadBalancer:
-        passHostHeader: true
-        servers:
-          - url: http://127.0.0.1:21984
     private-hosting-auth:
       loadBalancer:
         passHostHeader: true
@@ -101,16 +81,6 @@ http:
         passHostHeader: true
         servers:
           - url: http://127.0.0.1:18810
-    alderpoint-preview:
-      loadBalancer:
-        passHostHeader: true
-        servers:
-          - url: http://127.0.0.1:5173
-    alderpoint-preview-api:
-      loadBalancer:
-        passHostHeader: true
-        servers:
-          - url: http://127.0.0.1:54321
     pi:
       loadBalancer:
         passHostHeader: true
