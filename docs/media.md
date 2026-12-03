@@ -46,7 +46,7 @@ only a signed session reference; bounded server memory holds OIDC tokens and can
 be lost on restart. Anonymous pages must not leak protected links. Signed-in pages
 filter by live UserInfo's exact project/org/role, not names/email/forwarded headers.
 Directory roles do not provision native Jellyfin/Seerr accounts or permissions.
-Navidrome and Seerr have independent directory entitlements; Gurgur remains public.
+Navidrome and Seerr have independent directory entitlements.
 Portal logout is not global Auth logout. No business database needs restoring:
 recover the matching image/source and encrypted configuration.
 

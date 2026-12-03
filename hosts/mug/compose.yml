@@ -423,44 +423,6 @@ services:
       - "traefik.http.routers.lists.tls.certresolver=mugresolver"
 
 
-  gurgur:
-    image: ghcr.io/jackharrhy/gurgur:latest
-    restart: unless-stopped
-    mem_limit: 256m
-    networks: [web]
-    ports:
-      - "40000-40100:40000-40100/udp"
-    env_file:
-      - ./.runtime-secrets/gurgur.env
-    environment:
-      - PUBLIC_ORIGIN=https://gurgur.rotund.org
-      - RTC_ADDITIONAL_HOST_IPS=142.93.144.29
-      - DATABASE_PATH=/app/data/gurgur.sqlite
-    volumes:
-      - ./volumes/gurgur_data:/app/data
-    healthcheck:
-      test:
-        [
-          "CMD",
-          "bun",
-          "-e",
-          "const response = await fetch('http://127.0.0.1:3000/readyz'); if (!response.ok) process.exit(1);",
-        ]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 10s
-    labels:
-      - "traefik.docker.network=mug_web"
-      - "traefik.enable=true"
-      - "traefik.http.services.gurgur.loadbalancer.server.port=3000"
-      - "traefik.http.routers.gurgur.rule=Host(`gurgur.rotund.org`)"
-      - "traefik.http.routers.gurgur.entrypoints=websecure"
-      - "traefik.http.routers.gurgur.tls.certresolver=mugresolver"
-      - "traefik.http.routers.gurgur.tls.domains[0].main=rotund.org"
-      - "traefik.http.routers.gurgur.tls.domains[0].sans=*.rotund.org"
-
-
 networks:
   andrewsite:
   web:
