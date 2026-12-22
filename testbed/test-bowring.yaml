@@ -1,0 +1,31 @@
+# Lima VM: test-bowring (simulates OVH VPS bowring)
+vmType: vz
+os: Linux
+cpus: 2
+memory: "2GiB"
+disk: "10GiB"
+images:
+  - location: "https://cloud-images.ubuntu.com/releases/noble/release/ubuntu-24.04-server-cloudimg-arm64.img"
+    arch: "aarch64"
+  - location: "https://cloud-images.ubuntu.com/releases/noble/release/ubuntu-24.04-server-cloudimg-amd64.img"
+    arch: "x86_64"
+networks:
+  - lima: user-v2
+mounts:
+  - location: "/Users/jack/repos/personal/infra-v2"
+    mountPoint: "/mnt/infra-v2"
+    writable: false
+provision:
+  - mode: system
+    script: |
+      #!/usr/bin/env bash
+      set -euo pipefail
+      if ! command -v caddy >/dev/null 2>&1; then
+        apt-get update -qq
+        apt-get install -y -qq debian-keyring debian-archive-keyring apt-transport-https curl gnupg
+        curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+        curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | tee /etc/apt/sources.list.d/caddy-stable.list >/dev/null
+        apt-get update -qq
+        apt-get install -y -qq caddy python3
+        systemctl stop caddy || true
+      fi
