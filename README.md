@@ -6,7 +6,8 @@ Minimal, Docker-free public ingress on **`bowring`** (OVH VPS: Caddy + `workerd`
 
 ## Layout
 
-- `hosts/bowring/` — Pure **Caddy + `workerd`** public edge (`Caddyfile`, `bootstrap.sh`, `systemd/*.service`, `CUTOVER_TODO.md`). Zero Docker.
+- `CUTOVER.md` — Canonical piece-by-piece readiness, app sign-off, backup, and cutover checklist (`mug` → `bowring` + `harrhy`).
+- `hosts/bowring/` — Pure **Caddy + `workerd`** public edge (`Caddyfile`, `bootstrap.sh`, `harrhy-deploy`, `systemd/*.service`). Zero Docker.
 - `hosts/newport/` — Trimmed home server (`compose.yml`, `adguardhome`, game servers, remaining side-apps until absorbed into `@harrhy/hub`, plus future `nexxeln/torrential`).
 - `dns/` — `octoDNS` zone configs.
 - `testbed/` — Local 2-VM Lima testbed (`test-bowring` + `test-newport`) + `verify.sh` end-to-end routing assertions.
