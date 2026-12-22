@@ -10,6 +10,8 @@
     - ns1.digitalocean.com.
     - ns2.digitalocean.com.
     - ns3.digitalocean.com.
+  - type: TXT
+    value: google-site-verification=oxAB3V7yVnIuGRwMZBz9faEWM6GiN2IvxXTpfy5CpZs
 '*':
 - type: A
   value: 142.93.144.29

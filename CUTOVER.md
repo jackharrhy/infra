@@ -91,7 +91,7 @@ Verify every zone file before switching A/AAAA records to `bowring` (`51.222.138
 ---
 
 ## 5. Final Cutover & Decommission `mug`
-- [ ] Lower DNS TTLs on `mug`-pointed zones (optional, 24h before cutover)
+- [x] Lower DNS TTLs on `mug`-pointed zones (`default_ttl: 3600` → `300`, synced live via `octoDNS`)
 - [ ] Verify every domain in Section 2 responds cleanly on `bowring` using `curl --resolve <domain>:443:51.222.138.167`
 - [ ] Apply `octoDNS` DNS switch (`142.93.144.29` → `51.222.138.167`)
 - [ ] Verify live TLS certs, 301 redirects (`jackharrhy.dev/com` → `harrhy.xyz`), Silicon Harbour, Plow, Andrew, Luke, Telemetry, and `newport`-proxied apps
