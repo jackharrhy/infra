@@ -76,7 +76,7 @@ Verify every zone file before switching A/AAAA records to `bowring` (`51.222.138
 ### A. `bowring` (OVH VPS — Pure Caddy + `workerd`, Zero Docker)
 - [x] Run `hosts/bowring/bootstrap.sh` (2G swap, Caddy `v2.11.9`, standalone `workerd`, Tailscale, UFW — zero Docker, zero Node/git)
 - [x] Join `bowring` to Tailscale (`100.116.49.66`, `tag:bowring`, Tailscale SSH enabled, verified `bowring` → `newport:80`)
-- [ ] Create Tailscale OAuth client (`tag:ci`) and add `TS_OAUTH_CLIENT_ID` + `TS_OAUTH_SECRET` to both `infra` and `harrhy` GitHub repo secrets *(ACL + SSH rules already saved)*
+- [x] Create Tailscale OAuth client (`tag:ci`) and add `TS_OAUTH_CLIENT_ID` + `TS_OAUTH_SECRET` to both `infra` and `harrhy` GitHub repo secrets *(ACL + SSH rules saved)*
 - [x] Verify Tailscale SSH from Mac & close public port 22 (`sudo ufw delete allow 22/tcp`)
 - [ ] Populate `/etc/harrhy/hub.env` and `/etc/harrhy/telemetry.env` (R2 creds, Nightmail API key, session secrets, etc.)
 - [ ] Copy `hosts/bowring/WORKFLOW_HARRHY_EXAMPLE.yml` into `harrhy/.github/workflows/deploy-bowring.yml`
