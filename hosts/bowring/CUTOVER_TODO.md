@@ -16,10 +16,12 @@ Everything required before cutting public DNS from `mug` (DigitalOcean) -> `bowr
 - [ ] Later: migrate `stackcoin.world`
 
 ## 3. Go-Live on `bowring`
-- [ ] Run `hosts/bowring/bootstrap.sh` (2G swap, Caddy, Tailscale, UFW — zero Docker)
-- [ ] Join `bowring` to Tailscale (`sudo tailscale up`) and verify connectivity to `newport` (`100.123.66.70`)
-- [ ] Deploy `@harrhy/hub` (`:4200`) and `@harrhy/telemetry` (`:4220`) via `hosts/bowring/systemd/*.service`
-- [ ] Install `hosts/bowring/Caddyfile` to `/etc/caddy/Caddyfile` and reload Caddy
+- [ ] Run `hosts/bowring/bootstrap.sh` (2G swap, Caddy, standalone `workerd`, Tailscale, UFW — zero Docker, zero Node/git)
+- [ ] Join `bowring` to Tailscale: `sudo tailscale up --ssh --advertise-tags=tag:bowring`
+- [ ] Add Tailscale ACL + SSH rule allowing `tag:ci` -> `tag:bowring` (`22`, user `jack`), create a Tailscale OAuth client (`devices:core` write + `auth_keys` write, tag `tag:ci`), and add `TS_OAUTH_CLIENT_ID` + `TS_OAUTH_SECRET` to both `infra` and `harrhy` GitHub repo secrets
+- [ ] Verify Tailscale SSH works, then close public port 22: `sudo ufw delete allow 22/tcp`
+- [ ] Copy `hosts/bowring/WORKFLOW_HARRHY_EXAMPLE.yml` into `harrhy/.github/workflows/deploy-bowring.yml`
+- [ ] Merge PR #130 (`infra` workflow pushes `Caddyfile` + systemd units + `harrhy-deploy`) and trigger `harrhy` deploy
 - [ ] Update DNS (`dns/` octoDNS) from `142.93.144.29` (`mug`) -> `51.222.138.167` (`bowring`) + add `*.harrhy.xyz` records
 - [ ] Verify live TLS + 301 redirects + `newport` proxied routes
 - [ ] **Destroy `mug` droplet on DigitalOcean** (saves ~\$17/mo!)

@@ -1,0 +1,39 @@
+name: Deploy bowring config
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "hosts/bowring/**"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Connect to Tailscale (ephemeral tag:ci)
+        uses: tailscale/github-action@v3
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
+      - name: Sync Caddyfile, systemd units, and harrhy-deploy to bowring
+        run: |
+          SSH_OPTS="-o StrictHostKeyChecking=accept-new"
+          rsync -az -e "ssh $SSH_OPTS" hosts/bowring/Caddyfile jack@bowring:/tmp/bowring.Caddyfile
+          rsync -az -e "ssh $SSH_OPTS" hosts/bowring/harrhy-deploy jack@bowring:/tmp/harrhy-deploy
+          rsync -az -e "ssh $SSH_OPTS" hosts/bowring/systemd/ jack@bowring:/tmp/bowring-systemd/
+          ssh $SSH_OPTS jack@bowring <<'REMOTE'
+            set -euo pipefail
+            caddy validate --config /tmp/bowring.Caddyfile --adapter caddyfile
+            sudo install -m 0644 /tmp/bowring.Caddyfile /etc/caddy/Caddyfile
+            sudo install -m 0755 /tmp/harrhy-deploy /usr/local/bin/harrhy-deploy
+            sudo install -m 0644 /tmp/bowring-systemd/*.service /etc/systemd/system/
+            sudo systemctl daemon-reload
+            sudo systemctl enable harrhy-hub.service harrhy-telemetry.service
+            sudo systemctl reload caddy
+            rm -rf /tmp/bowring.Caddyfile /tmp/harrhy-deploy /tmp/bowring-systemd
+          REMOTE

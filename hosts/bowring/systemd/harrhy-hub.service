@@ -6,14 +6,14 @@ Wants=network-online.target
 [Service]
 Type=simple
 User=jack
-WorkingDirectory=/home/jack/harrhy/apps/hub
+WorkingDirectory=/srv/harrhy/hub/current
 EnvironmentFile=-/etc/harrhy/hub.env
-ExecStart=/home/jack/harrhy/node_modules/.bin/workerd serve --experimental wrangler.jsonc -s http=127.0.0.1:4200
+ExecStart=/usr/local/bin/workerd serve --experimental wrangler.jsonc -s http=127.0.0.1:4200
 Restart=on-failure
-RestartSec=3
+RestartSec=2
 NoNewPrivileges=true
 ProtectSystem=strict
-ReadWritePaths=/home/jack/harrhy/apps/hub/.wrangler /var/lib/harrhy
+ReadWritePaths=/var/lib/harrhy/hub /srv/harrhy/hub/current
 
 [Install]
 WantedBy=multi-user.target

@@ -1,0 +1,45 @@
+# Drop into ~/repos/personal/harrhy/.github/workflows/deploy-bowring.yml when ready.
+# Builds @harrhy/hub and @harrhy/telemetry on GitHub Actions and pushes only the
+# compiled bundles to bowring over ephemeral Tailscale SSH (zero git/Node on VPS).
+name: Deploy Harrhy to bowring
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @harrhy/hub build
+      - run: pnpm --filter @harrhy/telemetry build
+
+      - name: Connect to Tailscale (ephemeral tag:ci)
+        uses: tailscale/github-action@v3
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
+      - name: Push bundles and atomically activate on bowring
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          SSH_OPTS="-o StrictHostKeyChecking=accept-new"
+          for app in hub telemetry; do
+            ssh $SSH_OPTS jack@bowring "mkdir -p /srv/harrhy/${app}/releases/${SHA}"
+            rsync -az --delete -e "ssh $SSH_OPTS" \
+              "apps/${app}/dist" "apps/${app}/wrangler.jsonc" \
+              "jack@bowring:/srv/harrhy/${app}/releases/${SHA}/"
+            ssh $SSH_OPTS jack@bowring "/usr/local/bin/harrhy-deploy ${app} ${SHA}"
+          done
