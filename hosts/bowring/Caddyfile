@@ -26,14 +26,20 @@
 {$SITE_PREFIX}siliconharbour.dev,
 {$SITE_PREFIX}andrewgossecomposer.com,
 {$SITE_PREFIX}www.andrewgossecomposer.com {
-	reverse_proxy {$HUB_UPSTREAM:127.0.0.1:4200}
+	reverse_proxy {$HUB_UPSTREAM:127.0.0.1:4200} {
+		lb_try_duration 3s
+		lb_try_interval 100ms
+	}
 }
 
 # -----------------------------------------------------------------------------
 # 2. Telemetry (@harrhy/telemetry on workerd)
 # -----------------------------------------------------------------------------
 {$SITE_PREFIX}telemetry.harrhy.xyz {
-	reverse_proxy {$TELEMETRY_UPSTREAM:127.0.0.1:4220}
+	reverse_proxy {$TELEMETRY_UPSTREAM:127.0.0.1:4220} {
+		lb_try_duration 3s
+		lb_try_interval 100ms
+	}
 }
 
 # -----------------------------------------------------------------------------
