@@ -74,10 +74,10 @@ Verify every zone file before switching A/AAAA records to `bowring` (`51.222.138
 ## 4. Infrastructure & CI Setup (`bowring` + `newport`)
 
 ### A. `bowring` (OVH VPS — Pure Caddy + `workerd`, Zero Docker)
-- [ ] Run `hosts/bowring/bootstrap.sh` (2G swap, Caddy, standalone `workerd`, Tailscale, UFW)
-- [ ] Join `bowring` to Tailscale: `sudo tailscale up --ssh --advertise-tags=tag:bowring`
-- [ ] Configure Tailscale ACL + SSH rule (`tag:ci` → `tag:bowring:22` as `jack`), create Tailscale OAuth client, and add `TS_OAUTH_CLIENT_ID` + `TS_OAUTH_SECRET` to both `infra` and `harrhy` GitHub repo secrets
-- [ ] Verify Tailscale SSH from Mac & CI, then close public port 22: `sudo ufw delete allow 22/tcp`
+- [x] Run `hosts/bowring/bootstrap.sh` (2G swap, Caddy `v2.11.9`, standalone `workerd`, Tailscale, UFW — zero Docker, zero Node/git)
+- [x] Join `bowring` to Tailscale (`100.116.49.66`, `tag:bowring`, Tailscale SSH enabled, verified `bowring` → `newport:80`)
+- [ ] Create Tailscale OAuth client (`tag:ci`) and add `TS_OAUTH_CLIENT_ID` + `TS_OAUTH_SECRET` to both `infra` and `harrhy` GitHub repo secrets *(ACL + SSH rules already saved)*
+- [x] Verify Tailscale SSH from Mac & close public port 22 (`sudo ufw delete allow 22/tcp`)
 - [ ] Populate `/etc/harrhy/hub.env` and `/etc/harrhy/telemetry.env` (R2 creds, Nightmail API key, session secrets, etc.)
 - [ ] Copy `hosts/bowring/WORKFLOW_HARRHY_EXAMPLE.yml` into `harrhy/.github/workflows/deploy-bowring.yml`
 - [ ] Test real `@harrhy/hub` + `@harrhy/telemetry` deploy on `bowring` (verify `/healthz`, R2 bindings, DO SQLite persistence across restarts, and Caddy `lb_try_duration` zero-502 restart)
