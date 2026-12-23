@@ -26,6 +26,7 @@
 {$SITE_PREFIX}siliconharbour.dev,
 {$SITE_PREFIX}andrewgossecomposer.com,
 {$SITE_PREFIX}www.andrewgossecomposer.com {
+	respond /api/dev/* 404
 	reverse_proxy {$HUB_UPSTREAM:127.0.0.1:4200} {
 		lb_try_duration 3s
 		lb_try_interval 100ms
