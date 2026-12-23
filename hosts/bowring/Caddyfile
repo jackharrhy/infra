@@ -106,7 +106,17 @@
 {$SITE_PREFIX}adam-eats.jackharrhy.dev,
 {$SITE_PREFIX}executor.jackharrhy.dev,
 {$SITE_PREFIX}footbag.harrhy.xyz,
-{$SITE_PREFIX}lore.jackharrhy.dev,
-{$SITE_PREFIX}auth.jackharrhy.dev {
+{$SITE_PREFIX}lore.jackharrhy.dev {
 	reverse_proxy {$NEWPORT_ORIGIN:100.123.66.70:80}
+}
+
+# Temporary ZITADEL proxy until 4orm migrates to auth.harrhy.xyz
+{$SITE_PREFIX}auth.jackharrhy.dev {
+	@auth_ui path / /login /login/* /device /device/* /account /account/* /manage /manage/* /authorize /authorize/* /logout /logout/* /assets/* /healthz /forgot-password /forgot-password/* /reset-password /reset-password/* /verify-email /verify-email/* /enroll /enroll/* /support/handoff /support/redeem /support/session /support/end /support/callback
+	handle @auth_ui {
+		reverse_proxy 100.123.66.70:18086
+	}
+	handle {
+		reverse_proxy h2c://100.123.66.70:18085
+	}
 }
