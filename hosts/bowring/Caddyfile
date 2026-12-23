@@ -27,7 +27,21 @@
 {$SITE_PREFIX}andrewgossecomposer.com,
 {$SITE_PREFIX}www.andrewgossecomposer.com {
 	respond /api/dev/* 404
+	respond /api/admin/* 404
+	handle /.well-known/atproto-did {
+		reverse_proxy 127.0.0.1:2583
+	}
 	reverse_proxy {$HUB_UPSTREAM:127.0.0.1:4200} {
+		lb_try_duration 3s
+		lb_try_interval 100ms
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 1b. Self-Hosted ATProto PDS (pds.harrhy.xyz — *.harrhy.xyz accounts)
+# -----------------------------------------------------------------------------
+{$SITE_PREFIX}pds.harrhy.xyz {
+	reverse_proxy 127.0.0.1:2583 {
 		lb_try_duration 3s
 		lb_try_interval 100ms
 	}
