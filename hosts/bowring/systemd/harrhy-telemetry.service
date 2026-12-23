@@ -10,6 +10,7 @@ WorkingDirectory=/srv/harrhy/telemetry/current
 RuntimeDirectory=harrhy-telemetry
 RuntimeDirectoryMode=0700
 ExecStart=/usr/local/bin/harrhy-run telemetry 4220
+TimeoutStopSec=3s
 Restart=on-failure
 RestartSec=2
 NoNewPrivileges=true

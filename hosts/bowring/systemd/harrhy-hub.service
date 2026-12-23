@@ -10,6 +10,7 @@ WorkingDirectory=/srv/harrhy/hub/current
 RuntimeDirectory=harrhy-hub
 RuntimeDirectoryMode=0700
 ExecStart=/usr/local/bin/harrhy-run hub 4200
+TimeoutStopSec=3s
 Restart=on-failure
 RestartSec=2
 NoNewPrivileges=true
