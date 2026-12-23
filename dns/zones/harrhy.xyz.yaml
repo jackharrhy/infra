@@ -20,6 +20,10 @@
   - ttl: 300
     type: TXT
     value: v=spf1 include:spf.messagingengine.com ~all
+3wf3i5geky3m5gbnfwdsqfli5ic32nzg._domainkey.mail:
+  ttl: 300
+  type: CNAME
+  value: 3wf3i5geky3m5gbnfwdsqfli5ic32nzg.dkim.amazonses.com.
 '*':
 - type: A
   value: 142.93.144.29
@@ -30,6 +34,10 @@
   value: 142.93.144.29
 - type: AAAA
   value: 2604:a880:cad:d0::dff:a001
+_nightmail.mail:
+  ttl: 300
+  type: TXT
+  value: 89582d95-362b-47c3-a855-118d503b4d49
 fm1._domainkey:
   ttl: 300
   type: CNAME
@@ -46,3 +54,17 @@ footbag:
   ttl: 300
   type: CNAME
   value: home.jackharrhy.dev.
+hhcuplxfgojx64b73mfxi7dxxaaqn6u4._domainkey.mail:
+  ttl: 300
+  type: CNAME
+  value: hhcuplxfgojx64b73mfxi7dxxaaqn6u4.dkim.amazonses.com.
+reply.mail:
+  ttl: 300
+  type: MX
+  value:
+    exchange: inbound.mx.nightmail.dev.
+    preference: 10
+zrglix35yhtih3ns4lqxheiegkhozajd._domainkey.mail:
+  ttl: 300
+  type: CNAME
+  value: zrglix35yhtih3ns4lqxheiegkhozajd.dkim.amazonses.com.
