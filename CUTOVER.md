@@ -32,9 +32,9 @@ Every surface must pass **functionality**, **UI/admin polish**, and **Jack's exp
 
 Verify every zone file before switching A/AAAA records to `bowring` (`51.222.138.167` / `2607:5300:205:200::c7e2`):
 
-- [ ] **`harrhy.xyz`** — Primary canonical zone (`@`, `plow`, `teacms`, `telemetry`, `auth`, `andrew`, `luke`, `ui`, plus proxied `4orm`, `artbin`, `ref`, `footbag`, and 301s for `jack.*`)
-- [ ] **`jackharrhy.dev`** — 301 redirect apex + `plow`, `teacms`, `andrew`, `luke` → `harrhy.xyz`; keep `/bar`, `/urandom`, `8ball`, `cado`, `adam-eats`, `executor`, `md`, `miniflux`, `lil-slug-crew`, `lore` proxied to `newport` until absorbed/retired; retire `beszel`, `lists`, `auth`
-- [ ] **`jackharrhy.com`** — 301 redirect web → `harrhy.xyz` (**do NOT touch Fastmail MX / SPF / DKIM / DMARC records!**)
+- [x] **`harrhy.xyz`** — Primary canonical zone (`@`, `plow`, `teacms`, `telemetry`, `auth`, `andrew`, `luke`, `ui`, plus proxied `4orm`, `artbin`, `ref`, `footbag`, and 301s for `jack.*`) *(Wave 1 flipped to `bowring` + Fastmail & Nightmail DNS live)*
+- [x] **`jackharrhy.dev`** — 301 redirect apex + `plow`, `teacms`, `andrew`, `luke` → `harrhy.xyz`; keep `/bar`, `/urandom`, `8ball`, `cado`, `adam-eats`, `executor`, `md`, `miniflux`, `lil-slug-crew`, `lore` proxied to `newport` until absorbed/retired; retire `beszel`, `lists`, `auth` *(Wave 1 flipped to `bowring`)*
+- [x] **`jackharrhy.com`** — 301 redirect web → `harrhy.xyz` (**do NOT touch Fastmail MX / SPF / DKIM / DMARC records!**) *(Wave 1 flipped to `bowring`)*
 - [ ] **`siliconharbour.dev`** — Point to `bowring` (Hub `HarbourOrb`); preserve email/Nightmail records
 - [ ] **`andrewgossecomposer.com`** — Point `@` + `www` to `bowring` (Hub TeaCMS); confirm `api.` fate
 - [ ] **`rotund.org`** — Retire media subdomains (`jellyfin`, `seerr`, `sonarr`, `radarr`, `prowlarr`, `qbittorrent`, `cleanuparr`, `slskd`, `music`); keep `@` proxied to `newport` until absorbed
@@ -78,9 +78,9 @@ Verify every zone file before switching A/AAAA records to `bowring` (`51.222.138
 - [x] Join `bowring` to Tailscale (`100.116.49.66`, `tag:bowring`, Tailscale SSH enabled, verified `bowring` → `newport:80`)
 - [x] Create Tailscale OAuth client (`tag:ci`) and add `TS_OAUTH_CLIENT_ID` + `TS_OAUTH_SECRET` to both `infra` and `harrhy` GitHub repo secrets *(ACL + SSH rules saved)*
 - [x] Verify Tailscale SSH from Mac & close public port 22 (`sudo ufw delete allow 22/tcp`)
-- [ ] Populate `/etc/harrhy/hub.env` and `/etc/harrhy/telemetry.env` (R2 creds, Nightmail API key, session secrets, etc.)
-- [ ] Copy `hosts/bowring/WORKFLOW_HARRHY_EXAMPLE.yml` into `harrhy/.github/workflows/deploy-bowring.yml`
-- [ ] Test real `@harrhy/hub` + `@harrhy/telemetry` deploy on `bowring` (verify `/healthz`, R2 bindings, DO SQLite persistence across restarts, and Caddy `lb_try_duration` zero-502 restart)
+- [x] Populate `/etc/harrhy/hub.env` and `/etc/harrhy/telemetry.env` (11/11 Hub vars + `TELEMETRY_TOKEN`; injected into tmpfs `wrangler.json` via `harrhy-run`)
+- [x] Copy `hosts/bowring/WORKFLOW_HARRHY_EXAMPLE.yml` into `harrhy/.github/workflows/deploy-bowring.yml` (merged in `harrhy#475`)
+- [x] Test real `@harrhy/hub` + `@harrhy/telemetry` deploy on `bowring` (CI deploys in 35s; Caddyfile installed; Wave 1 HTTPS + redirects + `newport` proxy verified live)
 
 ### B. `newport` (Home Server Cleanup)
 - [ ] Install & verify **`nexxeln/torrential`** (Tailscale-only)

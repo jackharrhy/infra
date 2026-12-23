@@ -7,8 +7,9 @@ Wants=network-online.target
 Type=simple
 User=jack
 WorkingDirectory=/srv/harrhy/telemetry/current
-EnvironmentFile=-/etc/harrhy/telemetry.env
-ExecStart=/usr/local/bin/workerd serve --experimental --data-dir /var/lib/harrhy/telemetry dist/harrhy_telemetry/wrangler.json -s http=127.0.0.1:4220
+RuntimeDirectory=harrhy-telemetry
+RuntimeDirectoryMode=0700
+ExecStart=/usr/local/bin/harrhy-run telemetry 4220
 Restart=on-failure
 RestartSec=2
 NoNewPrivileges=true

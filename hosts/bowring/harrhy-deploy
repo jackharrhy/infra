@@ -35,10 +35,6 @@ if [ -L "$CURRENT" ]; then
 fi
 
 echo "==> Activating ${APP} release ${SHA}"
-# Link persistent env file as .dev.vars next to wrangler.json so workerd loads env.*
-if [ -f "/etc/harrhy/${APP}.env" ] && [ -d "${NEW_REL}/dist/harrhy_${APP}" ]; then
-  ln -sfn "/etc/harrhy/${APP}.env" "${NEW_REL}/dist/harrhy_${APP}/.dev.vars"
-fi
 ln -sfn "$NEW_REL" "$CURRENT"
 sudo systemctl restart "$UNIT"
 

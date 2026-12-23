@@ -7,8 +7,9 @@ Wants=network-online.target
 Type=simple
 User=jack
 WorkingDirectory=/srv/harrhy/hub/current
-EnvironmentFile=-/etc/harrhy/hub.env
-ExecStart=/usr/local/bin/workerd serve --experimental --data-dir /var/lib/harrhy/hub dist/harrhy_hub/wrangler.json -s http=127.0.0.1:4200
+RuntimeDirectory=harrhy-hub
+RuntimeDirectoryMode=0700
+ExecStart=/usr/local/bin/harrhy-run hub 4200
 Restart=on-failure
 RestartSec=2
 NoNewPrivileges=true

@@ -1,9 +1,9 @@
 ---
 ? ''
 : - type: A
-    value: 142.93.144.29
+    value: 51.222.138.167
   - type: AAAA
-    value: 2604:a880:cad:d0::dff:a001
+    value: 2607:5300:205:200::c7e2
   - ttl: 300
     type: MX
     values:
@@ -26,14 +26,14 @@
   value: 3wf3i5geky3m5gbnfwdsqfli5ic32nzg.dkim.amazonses.com.
 '*':
 - type: A
-  value: 142.93.144.29
+  value: 51.222.138.167
 - type: AAAA
-  value: 2604:a880:cad:d0::dff:a001
+  value: 2607:5300:205:200::c7e2
 '*.arthur':
 - type: A
-  value: 142.93.144.29
+  value: 51.222.138.167
 - type: AAAA
-  value: 2604:a880:cad:d0::dff:a001
+  value: 2607:5300:205:200::c7e2
 _nightmail.mail:
   ttl: 300
   type: TXT
