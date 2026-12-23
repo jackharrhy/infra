@@ -106,6 +106,7 @@
 {$SITE_PREFIX}adam-eats.jackharrhy.dev,
 {$SITE_PREFIX}executor.jackharrhy.dev,
 {$SITE_PREFIX}footbag.harrhy.xyz,
-{$SITE_PREFIX}lore.jackharrhy.dev {
+{$SITE_PREFIX}lore.jackharrhy.dev,
+{$SITE_PREFIX}auth.jackharrhy.dev {
 	reverse_proxy {$NEWPORT_ORIGIN:100.123.66.70:80}
 }
