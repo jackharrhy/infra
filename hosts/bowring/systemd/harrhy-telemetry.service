@@ -8,12 +8,12 @@ Type=simple
 User=jack
 WorkingDirectory=/srv/harrhy/telemetry/current
 EnvironmentFile=-/etc/harrhy/telemetry.env
-ExecStart=/usr/local/bin/workerd serve --experimental wrangler.jsonc -s http=127.0.0.1:4220
+ExecStart=/usr/local/bin/workerd serve --experimental --data-dir /var/lib/harrhy/telemetry dist/harrhy_telemetry/wrangler.json -s http=127.0.0.1:4220
 Restart=on-failure
 RestartSec=2
 NoNewPrivileges=true
 ProtectSystem=strict
-ReadWritePaths=/var/lib/harrhy/telemetry /srv/harrhy/telemetry/current
+ReadWritePaths=/var/lib/harrhy/telemetry
 
 [Install]
 WantedBy=multi-user.target

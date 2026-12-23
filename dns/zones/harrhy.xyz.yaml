@@ -4,12 +4,22 @@
     value: 142.93.144.29
   - type: AAAA
     value: 2604:a880:cad:d0::dff:a001
+  - ttl: 300
+    type: MX
+    values:
+    - exchange: us1-smtp.messagingengine.com.
+      preference: 10
+    - exchange: us2-smtp.messagingengine.com.
+      preference: 20
   - ttl: 1800
     type: NS
     values:
     - ns1.digitalocean.com.
     - ns2.digitalocean.com.
     - ns3.digitalocean.com.
+  - ttl: 300
+    type: TXT
+    value: v=spf1 include:spf.messagingengine.com ~all
 '*':
 - type: A
   value: 142.93.144.29
@@ -20,6 +30,18 @@
   value: 142.93.144.29
 - type: AAAA
   value: 2604:a880:cad:d0::dff:a001
+fm1._domainkey:
+  ttl: 300
+  type: CNAME
+  value: fm1.harrhy.xyz.dkim.fmhosted.com.
+fm2._domainkey:
+  ttl: 300
+  type: CNAME
+  value: fm2.harrhy.xyz.dkim.fmhosted.com.
+fm3._domainkey:
+  ttl: 300
+  type: CNAME
+  value: fm3.harrhy.xyz.dkim.fmhosted.com.
 footbag:
   ttl: 300
   type: CNAME

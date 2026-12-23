@@ -8,12 +8,12 @@ Type=simple
 User=jack
 WorkingDirectory=/srv/harrhy/hub/current
 EnvironmentFile=-/etc/harrhy/hub.env
-ExecStart=/usr/local/bin/workerd serve --experimental wrangler.jsonc -s http=127.0.0.1:4200
+ExecStart=/usr/local/bin/workerd serve --experimental --data-dir /var/lib/harrhy/hub dist/harrhy_hub/wrangler.json -s http=127.0.0.1:4200
 Restart=on-failure
 RestartSec=2
 NoNewPrivileges=true
 ProtectSystem=strict
-ReadWritePaths=/var/lib/harrhy/hub /srv/harrhy/hub/current
+ReadWritePaths=/var/lib/harrhy/hub
 
 [Install]
 WantedBy=multi-user.target
