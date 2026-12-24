@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Launch a workerd app on bowring, merging /etc/harrhy/<app>.env into
+# wrangler.json's "vars" inside a tmpfs RuntimeDirectory (/run/harrhy-<app>/).
+# Usage: harrhy-run <hub|telemetry> <port>
+set -euo pipefail
+
+APP="${1:-}"
+PORT="${2:-}"
+if [ -z "$APP" ] || [ -z "$PORT" ]; then
+  echo "Usage: $0 <hub|telemetry> <port>" >&2
+  exit 1
+fi
+
+SRC_DIR="/srv/harrhy/${APP}/current/dist/harrhy_${APP}"
+SRC_CFG="${SRC_DIR}/wrangler.json"
+ENV_FILE="/etc/harrhy/${APP}.env"
+RUN_DIR="${RUNTIME_DIRECTORY:-/run/harrhy-${APP}}"
+OUT_CFG="${RUN_DIR}/wrangler.json"
+
+python3 - "$SRC_DIR" "$SRC_CFG" "$ENV_FILE" "$OUT_CFG" <<'PY'
+import json, os, pathlib, sys
+
+src_dir, src_cfg, env_file, out_cfg = sys.argv[1:5]
+cfg = json.loads(pathlib.Path(src_cfg).read_text())
+
+if "main" in cfg and not os.path.isabs(cfg["main"]):
+    cfg["main"] = os.path.normpath(os.path.join(src_dir, cfg["main"]))
+if isinstance(cfg.get("assets"), dict) and "directory" in cfg["assets"]:
+    d = cfg["assets"]["directory"]
+    if not os.path.isabs(d):
+        cfg["assets"]["directory"] = os.path.normpath(os.path.join(src_dir, d))
+
+vars_map = dict(cfg.get("vars") or {})
+env_path = pathlib.Path(env_file)
+if env_path.is_file():
+    for raw in env_path.read_text().splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        k = k.strip()
+        v = v.strip()
+        if len(v) >= 2 and v[0] == v[-1] and v[0] in ("'", '"'):
+            v = v[1:-1]
+        if k and v != "":
+            vars_map[k] = v
+
+cfg["vars"] = vars_map
+
+out_path = pathlib.Path(out_cfg)
+out_path.parent.mkdir(parents=True, exist_ok=True)
+fd = os.open(out_cfg, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+with os.fdopen(fd, "w") as f:
+    json.dump(cfg, f, indent=2)
+PY
+
+exec /usr/local/bin/workerd serve \
+  --experimental \
+  --data-dir "/var/lib/harrhy/${APP}" \
+  "$OUT_CFG" \
+  -s "http=127.0.0.1:${PORT}"

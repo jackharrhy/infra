@@ -1,0 +1,21 @@
+[Unit]
+Description=Harrhy Hub (workerd)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=jack
+WorkingDirectory=/srv/harrhy/hub/current
+RuntimeDirectory=harrhy-hub
+RuntimeDirectoryMode=0700
+ExecStart=/usr/local/bin/harrhy-run hub 4200
+TimeoutStopSec=3s
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/harrhy/hub
+
+[Install]
+WantedBy=multi-user.target

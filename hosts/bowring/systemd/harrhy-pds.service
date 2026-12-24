@@ -1,0 +1,19 @@
+[Unit]
+Description=Harrhy ATProto PDS (pds.harrhy.xyz)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=jack
+WorkingDirectory=/opt/pds
+EnvironmentFile=/etc/pds/pds.env
+ExecStart=/home/jack/.local/share/mise/installs/node/22/bin/node /opt/pds/index.js
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/pds
+
+[Install]
+WantedBy=multi-user.target

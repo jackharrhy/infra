@@ -1,26 +1,70 @@
 ---
 ? ''
 : - type: A
-    value: 142.93.144.29
+    value: 51.222.138.167
   - type: AAAA
-    value: 2604:a880:cad:d0::dff:a001
+    value: 2607:5300:205:200::c7e2
+  - ttl: 300
+    type: MX
+    values:
+    - exchange: us1-smtp.messagingengine.com.
+      preference: 10
+    - exchange: us2-smtp.messagingengine.com.
+      preference: 20
   - ttl: 1800
     type: NS
     values:
     - ns1.digitalocean.com.
     - ns2.digitalocean.com.
     - ns3.digitalocean.com.
+  - ttl: 300
+    type: TXT
+    value: v=spf1 include:spf.messagingengine.com ~all
+3wf3i5geky3m5gbnfwdsqfli5ic32nzg._domainkey.mail:
+  ttl: 300
+  type: CNAME
+  value: 3wf3i5geky3m5gbnfwdsqfli5ic32nzg.dkim.amazonses.com.
 '*':
 - type: A
-  value: 142.93.144.29
+  value: 51.222.138.167
 - type: AAAA
-  value: 2604:a880:cad:d0::dff:a001
+  value: 2607:5300:205:200::c7e2
 '*.arthur':
 - type: A
-  value: 142.93.144.29
+  value: 51.222.138.167
 - type: AAAA
-  value: 2604:a880:cad:d0::dff:a001
+  value: 2607:5300:205:200::c7e2
+_nightmail.mail:
+  ttl: 300
+  type: TXT
+  value: 89582d95-362b-47c3-a855-118d503b4d49
+fm1._domainkey:
+  ttl: 300
+  type: CNAME
+  value: fm1.harrhy.xyz.dkim.fmhosted.com.
+fm2._domainkey:
+  ttl: 300
+  type: CNAME
+  value: fm2.harrhy.xyz.dkim.fmhosted.com.
+fm3._domainkey:
+  ttl: 300
+  type: CNAME
+  value: fm3.harrhy.xyz.dkim.fmhosted.com.
 footbag:
   ttl: 300
   type: CNAME
   value: home.jackharrhy.dev.
+hhcuplxfgojx64b73mfxi7dxxaaqn6u4._domainkey.mail:
+  ttl: 300
+  type: CNAME
+  value: hhcuplxfgojx64b73mfxi7dxxaaqn6u4.dkim.amazonses.com.
+reply.mail:
+  ttl: 300
+  type: MX
+  value:
+    exchange: inbound.mx.nightmail.dev.
+    preference: 10
+zrglix35yhtih3ns4lqxheiegkhozajd._domainkey.mail:
+  ttl: 300
+  type: CNAME
+  value: zrglix35yhtih3ns4lqxheiegkhozajd.dkim.amazonses.com.

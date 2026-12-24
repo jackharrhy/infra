@@ -1,6 +1,0 @@
-/node_modules
-/bin
-.pulumi
-.env
-
-/Pulumi.management.yaml
